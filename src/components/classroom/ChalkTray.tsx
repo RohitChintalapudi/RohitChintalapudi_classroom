@@ -4,8 +4,6 @@ import {
   Pencil,
   RotateCcw,
   Trash2,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import { CHALK_COLORS } from '../../hooks/useDrawingCanvas';
 
@@ -14,13 +12,11 @@ interface ChalkTrayProps {
   activeColor: string;
   isEraser: boolean;
   canUndo: boolean;
-  soundEnabled: boolean;
   onToggleDrawMode: () => void;
   onSelectColor: (hex: string) => void;
   onActivateEraser: () => void;
   onUndo: () => void;
   onClear: () => void;
-  onToggleSound: () => void;
 }
 
 export const ChalkTray: React.FC<ChalkTrayProps> = ({
@@ -28,13 +24,11 @@ export const ChalkTray: React.FC<ChalkTrayProps> = ({
   activeColor,
   isEraser,
   canUndo,
-  soundEnabled,
   onToggleDrawMode,
   onSelectColor,
   onActivateEraser,
   onUndo,
   onClear,
-  onToggleSound,
 }) => {
   const [secretNote, setSecretNote] = useState<string | null>(null);
 
@@ -152,19 +146,6 @@ export const ChalkTray: React.FC<ChalkTrayProps> = ({
             <span className="hidden md:inline">Clean</span>
           </button>
         </div>
-
-        {/* Right: Sound toggle */}
-        <button
-          type="button"
-          onClick={onToggleSound}
-          aria-label={soundEnabled ? 'Mute chalk sound' : 'Enable chalk sound'}
-          aria-pressed={soundEnabled}
-          title={soundEnabled ? 'Chalk sound: ON' : 'Chalk sound: OFF'}
-          className="cartoon-btn inline-flex items-center gap-1.5 bg-[#F4E9D5] px-2.5 py-1 font-mono-code text-[11px] font-bold text-[#193F32]"
-        >
-          {soundEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
-          <span className="hidden sm:inline">{soundEnabled ? 'Sound On' : 'Sound Off'}</span>
-        </button>
       </div>
     </div>
   );

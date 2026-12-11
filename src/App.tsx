@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ChapterId, parseChapterFromHash } from './utils/chapters';
 import { useReducedMotion } from './hooks/useReducedMotion';
-import { useChalkSound } from './hooks/useChalkSound';
 import { OpeningIntro } from './components/classroom/OpeningIntro';
 import { ClassroomShell } from './components/classroom/ClassroomShell';
 import { Home } from './components/sections/Home';
@@ -27,12 +26,6 @@ export const App: React.FC = () => {
   const [activeChapter, setActiveChapter] = useState<ChapterId>(() =>
     parseChapterFromHash(window.location.hash)
   );
-  const {
-    soundEnabled,
-    toggleSound,
-    playChalkStroke,
-    playChalkWriteSequence,
-  } = useChalkSound();
 
   // Playful hidden developer console Easter egg
   useEffect(() => {
@@ -65,10 +58,9 @@ export const App: React.FC = () => {
     (next: ChapterId) => {
       if (next === activeChapter) return;
       window.location.hash = next;
-      playChalkWriteSequence();
       setActiveChapter(next);
     },
-    [activeChapter, playChalkWriteSequence]
+    [activeChapter]
   );
 
   const renderChapter = () => {
@@ -96,9 +88,6 @@ export const App: React.FC = () => {
       <ClassroomShell
         activeChapter={activeChapter}
         onSelectChapter={handleSelectChapter}
-        soundEnabled={soundEnabled}
-        onToggleSound={toggleSound}
-        onChalkStroke={playChalkStroke}
       >
         <div key={activeChapter}>{renderChapter()}</div>
       </ClassroomShell>

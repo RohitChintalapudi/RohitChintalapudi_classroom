@@ -19,18 +19,12 @@ type FocusedProp = 'clock' | 'shelf' | null;
 interface ClassroomShellProps {
   activeChapter: ChapterId;
   onSelectChapter: (id: ChapterId) => void;
-  soundEnabled: boolean;
-  onToggleSound: () => void;
-  onChalkStroke: () => void;
   children: React.ReactNode;
 }
 
 export const ClassroomShell: React.FC<ClassroomShellProps> = ({
   activeChapter,
   onSelectChapter,
-  soundEnabled,
-  onToggleSound,
-  onChalkStroke,
   children,
 }) => {
   const {
@@ -107,7 +101,6 @@ export const ClassroomShell: React.FC<ClassroomShellProps> = ({
             activeColor={activeColor}
             isEraser={isEraser}
             onStrokeStart={pushHistory}
-            onStrokeMove={onChalkStroke}
           />
         </Greenboard>
 
@@ -116,13 +109,11 @@ export const ClassroomShell: React.FC<ClassroomShellProps> = ({
           activeColor={activeColor}
           isEraser={isEraser}
           canUndo={canUndo}
-          soundEnabled={soundEnabled}
           onToggleDrawMode={toggleDrawMode}
           onSelectColor={selectColor}
           onActivateEraser={activateEraser}
           onUndo={undo}
           onClear={clearBoard}
-          onToggleSound={onToggleSound}
         />
       </main>
 
