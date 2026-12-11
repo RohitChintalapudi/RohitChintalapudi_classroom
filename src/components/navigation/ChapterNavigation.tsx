@@ -23,7 +23,7 @@ export const ChapterNavigation: React.FC<ChapterNavigationProps> = ({
   return (
     <nav
       aria-label="Classroom chapters"
-      className="hidden shrink-0 border-b-2 border-dashed border-[#A9C7B1]/25 px-6 py-2 md:block lg:px-10"
+      className="hidden shrink-0 border-b-2 border-dashed border-[#A9C7B1]/25 px-6 py-1.5 md:block lg:px-10"
     >
       <ul className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         {CHAPTERS.map((chapter, idx) => {
@@ -41,9 +41,6 @@ export const ChapterNavigation: React.FC<ChapterNavigationProps> = ({
                     : 'text-[#F5F0DF]/85 hover:text-[#F5F0DF]'
                 }`}
               >
-                <span className="font-mono-code text-[10px] font-bold text-[#A9C7B1]/80">
-                  {chapter.number}
-                </span>
                 <span className="font-chalk text-2xl font-bold tracking-wide">
                   {chapter.navLabel}
                 </span>

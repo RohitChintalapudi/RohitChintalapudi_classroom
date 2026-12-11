@@ -2,13 +2,11 @@ import React, { useEffect, useState } from 'react';
 
 interface WallPropsLayerProps {
   onOpenClock: () => void;
-  onOpenBooks: () => void;
   onOpenShelf: () => void;
 }
 
 export const WallPropsLayer: React.FC<WallPropsLayerProps> = ({
   onOpenClock,
-  onOpenBooks,
   onOpenShelf,
 }) => {
   const [now, setNow] = useState<Date>(() => new Date());
@@ -116,13 +114,10 @@ export const WallPropsLayer: React.FC<WallPropsLayerProps> = ({
         </svg>
       </button>
 
-      {/* 2. BOTTOM-LEFT: Physical Stack of Cartoon Books */}
-      <button
-        type="button"
-        onClick={onOpenBooks}
-        title="Click the stack of books to open Principles for Humankind"
-        aria-label="Stack of books — click to open"
-        className="pointer-events-auto group absolute bottom-3 left-2 transition-transform duration-200 hover:-translate-y-1.5 hover:scale-105 focus-visible:scale-105"
+      {/* 2. BOTTOM-LEFT: Physical Stack of Cartoon Books (decorative, non-clickable) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-3 left-2"
       >
         <svg
           width="136"
@@ -180,7 +175,7 @@ export const WallPropsLayer: React.FC<WallPropsLayerProps> = ({
             />
           </g>
         </svg>
-      </button>
+      </div>
 
       {/* 3. RIGHT SIDE: Physical Cartoon Wooden Shelf / Rack with Items */}
       <button

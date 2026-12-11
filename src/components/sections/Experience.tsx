@@ -87,11 +87,11 @@ export const Experience: React.FC = () => {
         </div>
 
         {/* Right: Active Internship Chalkboard Detail Sheet */}
-        <article className="cartoon-chalk-box-yellow flex flex-col justify-between p-5 lg:col-span-7">
+        <article className="cartoon-chalk-box-yellow flex flex-col justify-between p-3.5 sm:p-4 lg:col-span-7">
           <div>
-            <div className="flex flex-wrap items-start justify-between gap-2 border-b-2 border-dashed border-[#A9C7B1]/25 pb-3">
+            <div className="flex flex-wrap items-start justify-between gap-2 border-b-2 border-dashed border-[#A9C7B1]/25 pb-2">
               <div>
-                <h3 className="font-chalk text-3xl font-bold text-[#F5F0DF]">
+                <h3 className="font-chalk text-2xl font-bold text-[#F5F0DF] sm:text-[26px]">
                   {activeExp.company}
                 </h3>
                 <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#EFD17C]">
@@ -111,16 +111,16 @@ export const Experience: React.FC = () => {
             </div>
 
             {activeExp.badge && (
-              <div className="mt-3 inline-flex items-center gap-2 rounded-md border-2 border-[#EFD17C] bg-[#EFD17C]/15 px-3 py-1 font-note text-base font-bold text-[#EFD17C]">
-                <Award size={15} />
+              <div className="mt-2 inline-flex items-center gap-2 rounded-md border-2 border-[#EFD17C] bg-[#EFD17C]/15 px-2.5 py-0.5 font-note text-sm font-bold text-[#EFD17C]">
+                <Award size={14} />
                 <span>Recognition: {activeExp.badge}</span>
               </div>
             )}
 
-            <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-[#F5F0DF]/90 sm:text-sm">
+            <ul className="mt-2 space-y-1 text-xs leading-snug text-[#F5F0DF]/90">
               {activeExp.contributions.map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <span aria-hidden="true" className="font-chalk text-lg leading-none text-[#EFD17C]">
+                  <span aria-hidden="true" className="font-chalk text-base leading-none text-[#EFD17C]">
                     –
                   </span>
                   <span>{item}</span>
@@ -129,7 +129,7 @@ export const Experience: React.FC = () => {
             </ul>
           </div>
 
-          <ul className="mt-4 flex flex-wrap gap-1.5 border-t-2 border-dashed border-[#A9C7B1]/20 pt-3">
+          <ul className="mt-2.5 flex flex-wrap gap-1.5 border-t-2 border-dashed border-[#A9C7B1]/20 pt-2">
             {activeExp.stack.map((tech) => (
               <li
                 key={tech}

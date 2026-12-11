@@ -8,14 +8,13 @@ import { ChalkTray } from './ChalkTray';
 import { BoardTransition } from './BoardTransition';
 import { WallPropsLayer } from './WallProps';
 import {
-  FocusedBookStage,
   FocusedClockStage,
   FocusedShelfStage,
 } from './ClassroomPropsModals';
 import { ChapterNavigation } from '../navigation/ChapterNavigation';
 import { MobileNavigation } from '../navigation/MobileNavigation';
 
-type FocusedProp = 'clock' | 'books' | 'shelf' | null;
+type FocusedProp = 'clock' | 'shelf' | null;
 
 interface ClassroomShellProps {
   activeChapter: ChapterId;
@@ -62,7 +61,7 @@ export const ClassroomShell: React.FC<ClassroomShellProps> = ({
   const isZoomedOut = focusedProp !== null;
 
   return (
-    <div className="relative flex min-h-dvh flex-col justify-between px-2 py-1.5 sm:px-5 sm:py-2 md:h-dvh md:overflow-hidden md:px-28 xl:px-36">
+    <div className="relative flex min-h-dvh flex-col justify-center px-2 py-2.5 sm:px-5 sm:py-3 md:h-dvh md:overflow-hidden md:px-28 md:py-3.5 xl:px-36 lg:py-4">
       <ChalkCursor
         activeColor={activeColor}
         isEraser={isEraser}
@@ -72,43 +71,13 @@ export const ClassroomShell: React.FC<ClassroomShellProps> = ({
       {/* Physical Illustrated Classroom Wall Props behind/around the chalkboard */}
       <WallPropsLayer
         onOpenClock={() => setFocusedProp('clock')}
-        onOpenBooks={() => setFocusedProp('books')}
         onOpenShelf={() => setFocusedProp('shelf')}
       />
 
-      {/* Compact Classroom Header */}
-      <header
-        className={`relative z-10 mx-auto mb-1.5 flex w-full max-w-[1220px] shrink-0 items-center justify-between gap-3 px-1 transition-all duration-500 ${
-          isZoomedOut ? 'scale-95 opacity-25 blur-[2px]' : ''
-        }`}
-      >
-        <div className="flex items-center gap-2.5">
-          <img
-            src="/favicon.svg"
-            alt=""
-            aria-hidden="true"
-            className="h-8 w-8 rounded-lg shadow-[2px_2px_0_#3A2213]"
-          />
-          <div className="flex items-baseline gap-2">
-            <span className="font-chalk text-2xl leading-none font-bold text-[#F5F0DF] sm:text-3xl">
-              The Developer&apos;s{' '}
-              <span className="text-[#EFD17C]">Classroom</span>.
-            </span>
-            <span className="font-mono-code hidden text-[10px] tracking-[0.2em] text-[#A9C7B1] uppercase lg:inline">
-              / Room 101
-            </span>
-          </div>
-        </div>
-
-        <span className="font-note hidden text-sm text-[#EFD17C]/85 lg:inline">
-          Click the clock, books, or shelf on the wall!
-        </span>
-      </header>
-
-      {/* Main Viewport-Locked Greenboard (glides back when a wall prop takes center stage) */}
+      {/* Main Viewport-Locked Greenboard (centered with balanced top/bottom padding) */}
       <main
         id="main-content"
-        className={`relative z-10 flex min-h-0 flex-1 flex-col transition-all duration-500 ${
+        className={`relative z-10 flex min-h-0 w-full flex-1 flex-col transition-all duration-500 md:max-h-[800px] ${
           isZoomedOut
             ? 'pointer-events-none scale-[0.86] opacity-20 blur-[3px]'
             : 'scale-100 opacity-100'
@@ -159,7 +128,7 @@ export const ClassroomShell: React.FC<ClassroomShellProps> = ({
 
       {/* Compact Classroom Footer */}
       <footer
-        className={`relative z-10 mx-auto mt-1.5 flex w-full max-w-[1220px] shrink-0 items-center justify-between gap-2 px-1 font-mono-code text-[10px] tracking-wider text-[#A9C7B1]/75 transition-all duration-500 ${
+        className={`relative z-10 mx-auto mt-2.5 flex w-full max-w-[1220px] shrink-0 items-center justify-between gap-2 px-1 font-mono-code text-[10px] tracking-wider text-[#A9C7B1]/75 transition-all duration-500 ${
           isZoomedOut ? 'opacity-20' : ''
         }`}
       >
@@ -171,9 +140,6 @@ export const ClassroomShell: React.FC<ClassroomShellProps> = ({
 
       {focusedProp === 'clock' && (
         <FocusedClockStage onClose={() => setFocusedProp(null)} />
-      )}
-      {focusedProp === 'books' && (
-        <FocusedBookStage onClose={() => setFocusedProp(null)} />
       )}
       {focusedProp === 'shelf' && (
         <FocusedShelfStage onClose={() => setFocusedProp(null)} />

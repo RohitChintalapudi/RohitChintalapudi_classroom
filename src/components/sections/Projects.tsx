@@ -23,7 +23,7 @@ export const Projects: React.FC = () => {
       <div
         role="tablist"
         aria-label="Project experiments"
-        className="mb-2.5 flex flex-wrap gap-2"
+        className="mb-2 flex flex-wrap gap-2"
       >
         {projects.map((p) => {
           const isActive = p.id === exp.id;
@@ -53,8 +53,8 @@ export const Projects: React.FC = () => {
       </div>
 
       {/* Active Experiment Board Sheet */}
-      <article className="cartoon-chalk-box-yellow space-y-2.5 p-3.5 sm:p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-[#A9C7B1]/25 pb-2">
+      <article className="cartoon-chalk-box-yellow space-y-2 p-3 sm:p-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-[#A9C7B1]/25 pb-1.5">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <h3 className="font-chalk text-2xl font-bold text-[#F5F0DF] sm:text-3xl">
               {exp.title}{' '}

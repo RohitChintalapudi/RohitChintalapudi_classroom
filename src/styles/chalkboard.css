@@ -80,6 +80,7 @@ textarea:focus-visible,
   outline-offset: 2px;
 }
 
+@layer components {
 /* Chunky Cartoon Wooden Frame */
 .cartoon-frame {
   position: relative;
@@ -234,6 +235,7 @@ textarea:focus-visible,
   width: 1.5px;
   background: rgba(205, 92, 92, 0.35);
   pointer-events: none;
+}
 }
 
 @media (max-width: 767px) {

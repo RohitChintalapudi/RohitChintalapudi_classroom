@@ -15,7 +15,7 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ onComplete }) => {
 
   useEffect(() => {
     if (reducedMotion) {
-      const timer = window.setTimeout(onComplete, 120);
+      const timer = window.setTimeout(onComplete, 100);
       return () => window.clearTimeout(timer);
     }
 
@@ -35,16 +35,15 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ onComplete }) => {
       tl.fromTo(
         containerRef.current,
         { opacity: 1 },
-        { opacity: 1, duration: 0.2 }
+        { opacity: 1, duration: 0.15 }
       )
         .fromTo(
           titleRef.current,
-          { opacity: 0, y: 12, clipPath: 'inset(0 100% 0 0)' },
+          { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
           {
             opacity: 1,
-            y: 0,
             clipPath: 'inset(0 0% 0 0)',
-            duration: 0.72,
+            duration: 0.75,
             ease: 'power2.out',
           }
         )
@@ -65,7 +64,7 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ onComplete }) => {
         )
         .to(containerRef.current, {
           opacity: 0,
-          duration: 0.35,
+          duration: 0.42,
           delay: 0.25,
           ease: 'power2.inOut',
         });
@@ -77,51 +76,50 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ onComplete }) => {
   return (
     <div
       ref={containerRef}
-      role="dialog"
-      aria-label="Classroom opening introduction"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#102A22]/95 px-6 text-center backdrop-blur-[2px]"
+      aria-label="Classroom opening"
+      style={{ position: 'fixed', inset: 0, zIndex: 50 }}
+      className="greenboard-surface flex flex-col items-center justify-center px-6 text-center"
     >
-      <div className="greenboard-surface max-w-2xl w-full rounded-md border-4 border-[#795137] px-8 py-12 shadow-2xl">
-        <p className="font-mono-code mb-3 text-xs tracking-[0.22em] text-[#A9C7B1] uppercase">
-          Room 101 · Engineering &amp; AI
-        </p>
-        <h1
-          ref={titleRef}
-          className="font-chalk chalk-glow text-5xl font-bold tracking-tight text-[#F5F0DF] sm:text-6xl"
-        >
-          The Developer&apos;s Classroom.
-        </h1>
+      <p className="font-mono-code mb-3 text-xs tracking-[0.26em] text-[#A9C7B1] uppercase">
+        Room 101 · Engineering &amp; AI
+      </p>
 
-        <svg
-          className="mx-auto mt-2 h-5 w-72 max-w-full overflow-visible"
-          viewBox="0 0 360 22"
-          aria-hidden="true"
-        >
-          <path
-            ref={underlineRef}
-            d="M 8 14 Q 140 4 352 13"
-            fill="none"
-            stroke="#EFD17C"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-          />
-        </svg>
+      <h1
+        ref={titleRef}
+        className="font-chalk chalk-glow text-5xl font-bold tracking-tight text-[#F5F0DF] sm:text-7xl"
+      >
+        The Developer&apos;s Classroom.
+      </h1>
 
-        <p
-          ref={sessionRef}
-          className="font-note mt-5 text-xl tracking-wide text-[#EFD17C]"
-        >
-          Class is now in session.
-        </p>
+      <svg
+        className="mx-auto mt-2 h-6 w-80 max-w-full overflow-visible"
+        viewBox="0 0 360 22"
+        aria-hidden="true"
+      >
+        <path
+          ref={underlineRef}
+          d="M 8 14 Q 140 4 352 13"
+          fill="none"
+          stroke="#EFD17C"
+          strokeWidth="3.8"
+          strokeLinecap="round"
+        />
+      </svg>
 
-        <button
-          type="button"
-          onClick={onComplete}
-          className="mt-8 inline-flex items-center gap-2 rounded border border-[#A9C7B1]/40 px-4 py-1.5 font-mono-code text-xs tracking-widest text-[#F5F0DF]/80 transition hover:border-[#EFD17C] hover:text-[#EFD17C]"
-        >
-          SKIP INTRO →
-        </button>
-      </div>
+      <p
+        ref={sessionRef}
+        className="font-note mt-5 text-2xl tracking-wide text-[#EFD17C]"
+      >
+        Class is now in session.
+      </p>
+
+      <button
+        type="button"
+        onClick={onComplete}
+        className="fixed right-6 bottom-6 font-mono-code text-xs tracking-widest text-[#F5F0DF]/70 transition hover:text-[#EFD17C]"
+      >
+        SKIP INTRO →
+      </button>
     </div>
   );
 };

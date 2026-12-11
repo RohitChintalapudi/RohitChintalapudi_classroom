@@ -175,9 +175,9 @@ export const ChalkCursor: React.FC<ChalkCursorProps> = ({
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[61] hidden h-8 w-8 rounded-full border-2 border-dashed border-[#EFD17C]/80 opacity-0 transition-opacity duration-150 md:block"
+        className="pointer-events-none fixed top-0 left-0 z-[61] hidden h-12 w-12 rounded-full border-2 border-dashed border-[#EFD17C]/85 opacity-0 transition-opacity duration-150 md:block"
       />
-      {/* Tilted Chalk Stick / Eraser SVG whose tip aligns exactly at (0, 0) */}
+      {/* Tilted Big Chalk Stick / Eraser SVG whose tip aligns at pointer */}
       <div
         ref={cursorRef}
         aria-hidden="true"
@@ -186,72 +186,72 @@ export const ChalkCursor: React.FC<ChalkCursorProps> = ({
       >
         {isEraser ? (
           <svg
-            width="30"
-            height="30"
-            viewBox="0 0 30 30"
-            style={{ transform: 'translate(-4px, -4px)' }}
+            width="58"
+            height="58"
+            viewBox="0 0 58 58"
+            style={{ transform: 'translate(-8px, -8px)' }}
           >
             <rect
-              x="2"
-              y="6"
-              width="22"
-              height="11"
-              rx="2"
+              x="6"
+              y="14"
+              width="42"
+              height="19"
+              rx="4"
               fill="#795137"
-              stroke="#4D311E"
-              strokeWidth="1.2"
-              transform="rotate(-24 13 11)"
+              stroke="#3A2213"
+              strokeWidth="2.2"
+              transform="rotate(-24 27 23)"
             />
             <rect
-              x="3"
-              y="14"
-              width="20"
-              height="4"
-              rx="1"
+              x="7"
+              y="28"
+              width="40"
+              height="7"
+              rx="2"
               fill="#D5CEBD"
-              transform="rotate(-24 13 11)"
+              transform="rotate(-24 27 23)"
             />
           </svg>
         ) : (
           <svg
-            width="34"
-            height="34"
-            viewBox="0 0 34 34"
-            style={{ transform: 'translate(-2px, -2px)' }}
+            width="74"
+            height="74"
+            viewBox="0 0 74 74"
+            style={{ transform: 'translate(-4px, -4px)' }}
           >
-            {/* Chalk stick angled so bottom-left tip sits at (2, 2) */}
-            <g transform="translate(2, 2) rotate(-38)">
+            {/* Big chalk stick angled so tip sits right at pointer */}
+            <g transform="translate(4, 4) rotate(-38)">
               {/* Tip */}
-              <polygon points="0,0 5,-3 5,3" fill={activeColor} opacity="0.92" />
+              <polygon points="0,0 11,-7 11,7" fill={activeColor} opacity="0.96" />
               {/* Chalk body */}
               <rect
-                x="4.5"
-                y="-3.5"
-                width="24"
-                height="7"
-                rx="1.5"
+                x="10"
+                y="-7.5"
+                width="56"
+                height="15"
+                rx="3.5"
                 fill={activeColor}
-                stroke="rgba(16, 42, 34, 0.35)"
-                strokeWidth="0.8"
+                stroke="rgba(16, 42, 34, 0.5)"
+                strokeWidth="1.6"
               />
-              {/* Subtle chalk texture edge */}
+              {/* Chalk highlight & shadow edges */}
               <line
-                x1="7"
-                y1="-1.5"
-                x2="25"
-                y2="-1.5"
+                x1="14"
+                y1="-3.5"
+                x2="61"
+                y2="-3.5"
                 stroke="#FFFFFF"
-                strokeOpacity="0.4"
-                strokeWidth="1"
+                strokeOpacity="0.45"
+                strokeWidth="2"
               />
               <line
-                x1="8"
-                y1="1.8"
-                x2="23"
-                y2="1.8"
+                x1="15"
+                y1="4"
+                x2="58"
+                y2="4"
                 stroke="#000000"
-                strokeOpacity="0.14"
-                strokeWidth="1"
+                strokeOpacity="0.18"
+                strokeWidth="1.8"
               />
             </g>
           </svg>

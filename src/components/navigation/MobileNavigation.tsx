@@ -66,9 +66,6 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                 <span className="font-chalk text-xl font-semibold">
                   {chapter.navLabel}
                 </span>
-                <span className="font-mono-code text-[11px] text-[#A9C7B1]">
-                  CH. {chapter.number}
-                </span>
               </button>
             );
           })}
