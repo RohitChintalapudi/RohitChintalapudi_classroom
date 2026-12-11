@@ -1,0 +1,164 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
+4 0 obj << /Length 3373 >> stream
+BT
+/F1 10 Tf
+50 760 Td
+13.5 TL
+/F2 15 Tf
+(ROHIT CHINTALAPUDI) Tj
+T*
+/F1 9.5 Tf
+(Kondapalle, Andhra Pradesh | rohit.chintalapudi.work@gmail.com) Tj
+T*
+/F1 9.5 Tf
+(------------------------------------------------------------------------) Tj
+T*
+/F2 11 Tf
+(PROFESSIONAL SUMMARY) Tj
+T*
+/F1 9.5 Tf
+(Computer Science undergraduate with a 9.65 CGPA and software engineering) Tj
+T*
+/F1 9.5 Tf
+(experience across three internships. Experienced in full-stack development,) Tj
+T*
+/F1 9.5 Tf
+(backend systems, REST APIs, and Generative AI, with a strong foundation in) Tj
+T*
+/F1 9.5 Tf
+(Data Structures, Algorithms, and software engineering.) Tj
+T*
+/F1 9.5 Tf
+() Tj
+T*
+/F2 11 Tf
+(EDUCATION) Tj
+T*
+/F1 9.5 Tf
+(SRM University AP \(2024 - 2028\) - B.Tech CSE - CGPA: 9.65/10.00) Tj
+T*
+/F1 9.5 Tf
+(SR Junior College \(2022 - 2024\) - Intermediate \(Class XII\) - 97.9%) Tj
+T*
+/F1 9.5 Tf
+() Tj
+T*
+/F2 11 Tf
+(TECHNICAL SKILLS) Tj
+T*
+/F1 9.5 Tf
+(Languages: C++, C, Python, JavaScript, TypeScript, SQL) Tj
+T*
+/F1 9.5 Tf
+(Frontend & Mobile: React.js, React Native, Expo, HTML5, CSS3, Tailwind CSS, Vite) Tj
+T*
+/F1 9.5 Tf
+(Backend: Node.js, Express.js, FastAPI, REST APIs, WebSockets, OAuth 2.0, Better Auth) Tj
+T*
+/F1 9.5 Tf
+(Databases & Caching: PostgreSQL, MySQL, MongoDB, Redis, pgvector) Tj
+T*
+/F1 9.5 Tf
+(Generative AI: LangChain, LangGraph, RAG, OpenAI API, Groq API, Langfuse) Tj
+T*
+/F1 9.5 Tf
+(CS Core: Data Structures & Algorithms, OOP, Operating Systems, DBMS, Git, GitHub) Tj
+T*
+/F1 9.5 Tf
+() Tj
+T*
+/F2 11 Tf
+(EXPERIENCE) Tj
+T*
+/F1 9.5 Tf
+(Associate Software Engineer Intern | Synexa Global Pvt. Ltd. \(NxtAgent AI\)) Tj
+T*
+/F1 9.5 Tf
+(Oct 2026 - Dec 2026 | Remote) Tj
+T*
+/F1 9.5 Tf
+(- Engineered production full-stack features for vils.ai \(FastAPI, PostgreSQL, React, TS\)) Tj
+T*
+/F1 9.5 Tf
+(- Delivered sales analytics, campaign scheduling, creator payment workflows \(26 commits\)) Tj
+T*
+/F1 9.5 Tf
+(- Integrated YouTube & X publishing APIs with OAuth 2.0, resumable uploads, Pytest) Tj
+T*
+/F1 9.5 Tf
+(- Transformed 100+ survey responses into analytics dashboards for Student Wellbeing) Tj
+T*
+/F1 9.5 Tf
+() Tj
+T*
+/F1 9.5 Tf
+(Software Development Intern | NighaTech Global Pvt. Ltd. \(Jun 2026 - Jul 2026\)) Tj
+T*
+/F1 9.5 Tf
+(- Developed EcoSmart \(MERN, React Native, Expo, QR scanning\); 30+ REST APIs, Redis) Tj
+T*
+/F1 9.5 Tf
+() Tj
+T*
+/F1 9.5 Tf
+(AI Product Engineering Intern | CCC Digital India Pvt. Ltd. \(May 2026 - Jul 2026\)) Tj
+T*
+/F1 9.5 Tf
+(- Co-developed LearnFlow AI \(MERN, LangChain, LangGraph, RAG, Groq, Langfuse\)) Tj
+T*
+/F1 9.5 Tf
+(- Built 30+ AI backend endpoints; awarded Best Intern of the Cohort) Tj
+T*
+/F1 9.5 Tf
+() Tj
+T*
+/F2 11 Tf
+(PROJECTS) Tj
+T*
+/F1 9.5 Tf
+(Nexora | AI-Powered Codebase Intelligence Platform \(AST, pgvector, RAG, LangGraph\)) Tj
+T*
+/F1 9.5 Tf
+(Chatly | Real-Time Communication Platform \(WebRTC, Socket.IO, 30% latency reduction\)) Tj
+T*
+/F1 9.5 Tf
+(LearnFlow AI | Context-Aware AI Learning Platform \(60+ docs, 8+ workflows, 20+ users\)) Tj
+T*
+/F1 9.5 Tf
+() Tj
+T*
+/F2 11 Tf
+(ACHIEVEMENTS) Tj
+T*
+/F1 9.5 Tf
+(- Best Intern of the Cohort at CCC Digital India Pvt. Ltd.) Tj
+T*
+/F1 9.5 Tf
+(- Smart India Hackathon \(SIH\) 2025: Rank 22 out of 422 teams) Tj
+T*
+/F1 9.5 Tf
+(- Competitive Programming: 550+ problems \(LeetCode, CodeChef 3-Star\)) Tj
+T*
+/F1 9.5 Tf
+(- Open Source: GirlScript Summer of Code \(GSSoC\) 2026 contributor) Tj
+T*
+ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003676 00000 n 
+0000003746 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+3821
+%%EOF

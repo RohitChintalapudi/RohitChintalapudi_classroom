@@ -1,0 +1,247 @@
+@import 'tailwindcss';
+
+:root {
+  --board-deep: #193f32;
+  --board-shadow: #0e261e;
+  --board-mid: #245242;
+  --chalk-white: #f5f0df;
+  --chalk-yellow: #efd17c;
+  --chalk-sage: #a9c7b1;
+  --chalk-pink: #e5a0a5;
+  --chalk-blue: #9dc8df;
+  --wood-frame: #8a5a3b;
+  --wood-dark: #4f311d;
+  --wood-tray: #b38152;
+  --notebook-paper: #f4e9d5;
+
+  --font-chalk: 'Caveat', cursive;
+  --font-note: 'Patrick Hand', cursive;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--chalk-white);
+  /* Warm illustrated classroom wall */
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 10%, #3b3026 0%, #241d17 55%, #17120e 100%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 768px) {
+  body {
+    overflow: hidden;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.chalk-cursor-active,
+  body.chalk-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+.font-chalk {
+  font-family: var(--font-chalk);
+}
+
+.font-note {
+  font-family: var(--font-note);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2.5px solid var(--chalk-yellow);
+  outline-offset: 2px;
+}
+
+/* Chunky Cartoon Wooden Frame */
+.cartoon-frame {
+  position: relative;
+  background: linear-gradient(160deg, #9c6844 0%, #7f5234 55%, #653f26 100%);
+  border: 3.5px solid #3a2213;
+  border-radius: 14px 14px 4px 4px;
+  padding: 12px 12px 0;
+  box-shadow:
+    0 14px 0 #26160c,
+    0 24px 40px rgba(0, 0, 0, 0.55),
+    inset 0 3px 0 rgba(255, 226, 190, 0.28);
+}
+
+/* Cartoon Wood Grain */
+.cartoon-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 24px,
+    rgba(42, 22, 10, 0.45) 25px,
+    transparent 28px
+  );
+}
+
+/* Chunky Cartoon Greenboard Surface */
+.greenboard-surface {
+  position: relative;
+  background-color: var(--board-deep);
+  border: 3px solid #0d211a;
+  border-radius: 8px 8px 2px 2px;
+  box-shadow:
+    inset 0 0 55px rgba(10, 28, 22, 0.88),
+    inset 0 4px 0 rgba(169, 199, 177, 0.14);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 50% 15%, rgba(245, 240, 223, 0.08) 0%, transparent 65%),
+    repeating-linear-gradient(
+      168deg,
+      transparent 0px,
+      transparent 78px,
+      rgba(245, 240, 223, 0.025) 80px,
+      rgba(245, 240, 223, 0.012) 86px,
+      transparent 90px
+    ),
+    linear-gradient(135deg, #234e3e 0%, #193f32 52%, #143328 100%);
+}
+
+.greenboard-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+}
+
+.erased-ghosts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.065;
+  user-select: none;
+}
+
+.chalk-glow {
+  text-shadow:
+    0 0 1px rgba(245, 240, 223, 0.4),
+    2px 2px 0 rgba(11, 29, 23, 0.65);
+}
+
+.chalk-glow-yellow {
+  text-shadow:
+    0 0 1px rgba(239, 209, 124, 0.5),
+    2px 2px 0 rgba(11, 29, 23, 0.7);
+}
+
+/* Chunky Cartoon Wooden Chalk Tray */
+.cartoon-tray {
+  position: relative;
+  background: linear-gradient(180deg, #c79362 0%, #a5794f 45%, #845b36 100%);
+  border: 3.5px solid #3a2213;
+  border-top: 3px solid #dfb080;
+  border-radius: 4px 4px 12px 12px;
+  box-shadow:
+    0 7px 0 #26160c,
+    0 14px 24px rgba(0, 0, 0, 0.45),
+    inset 0 4px 6px rgba(58, 34, 19, 0.25);
+}
+
+/* Cartoon Chalkboard Card / Sketchy Box */
+.cartoon-chalk-box {
+  background: rgba(14, 38, 30, 0.52);
+  border: 2.5px solid rgba(245, 240, 223, 0.55);
+  border-radius: 10px 14px 12px 9px;
+  box-shadow: 4px 4px 0 rgba(8, 22, 17, 0.72);
+}
+
+.cartoon-chalk-box-yellow {
+  background: rgba(14, 38, 30, 0.6);
+  border: 2.5px solid #efd17c;
+  border-radius: 12px 9px 13px 10px;
+  box-shadow: 4px 4px 0 rgba(8, 22, 17, 0.78);
+}
+
+/* Cartoon Button */
+.cartoon-btn {
+  border: 2.5px solid #102a22;
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 #0b1d17;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.cartoon-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #0b1d17;
+}
+
+.cartoon-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #0b1d17;
+}
+
+/* Cartoon Pinned Notebook Paper */
+.notebook-sheet {
+  position: relative;
+  background-color: var(--notebook-paper);
+  color: #1a3127;
+  border: 2.5px solid #3a2213;
+  border-radius: 8px 10px 8px 12px;
+  background-image:
+    repeating-linear-gradient(
+      transparent 0px,
+      transparent 23px,
+      rgba(121, 81, 55, 0.15) 24px
+    );
+  box-shadow:
+    5px 5px 0 rgba(9, 24, 19, 0.65),
+    0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.notebook-sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 24px;
+  width: 1.5px;
+  background: rgba(205, 92, 92, 0.35);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .cartoon-frame {
+    padding: 8px 8px 0;
+    border-width: 3px;
+  }
+  .notebook-sheet::before {
+    left: 14px;
+  }
+}

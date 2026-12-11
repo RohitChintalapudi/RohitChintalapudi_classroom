@@ -1,0 +1,1 @@
+{"name":"developers-classroom","version":"1.0.0","type":"module","scripts":{"dev":"vite --host","build":"tsc --noEmit && vite build"},"dependencies":{"@tailwindcss/vite":"*","@types/react":"*","@types/react-dom":"*","@vitejs/plugin-react":"*","gsap":"*","lucide-react":"*","motion":"*","react":"*","react-dom":"*","tailwindcss":"*","typescript":"*","vite":"*"}}

@@ -1,0 +1,70 @@
+@keyframes chalkFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dusterWipe {
+  0% {
+    opacity: 0;
+    transform: translateX(-14%);
+  }
+  35% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(110%);
+  }
+}
+
+@keyframes bellSwing {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(14deg); }
+  40% { transform: rotate(-12deg); }
+  60% { transform: rotate(8deg); }
+  80% { transform: rotate(-5deg); }
+}
+
+@keyframes packetTravel {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-chalk-in {
+  animation: chalkFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-duster-wipe {
+  animation: dusterWipe 0.48s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-bell-swing {
+  transform-origin: top center;
+  animation: bellSwing 0.8s ease-in-out;
+}
+
+.animate-packet-flow {
+  stroke-dasharray: 6 6;
+  animation: packetTravel 1.1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
