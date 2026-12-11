@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ChapterId } from '../../utils/chapters';
 import { useDrawingCanvas } from '../../hooks/useDrawingCanvas';
 import { Greenboard } from './Greenboard';
@@ -8,12 +8,14 @@ import { ChalkTray } from './ChalkTray';
 import { BoardTransition } from './BoardTransition';
 import { WallPropsLayer } from './WallProps';
 import {
-  AnalogClockModal,
-  ClassroomShelfModal,
-  OpenBookModal,
+  FocusedBookStage,
+  FocusedClockStage,
+  FocusedShelfStage,
 } from './ClassroomPropsModals';
 import { ChapterNavigation } from '../navigation/ChapterNavigation';
 import { MobileNavigation } from '../navigation/MobileNavigation';
+
+type FocusedProp = 'clock' | 'books' | 'shelf' | null;
 
 interface ClassroomShellProps {
   activeChapter: ChapterId;
@@ -46,9 +48,18 @@ export const ClassroomShell: React.FC<ClassroomShellProps> = ({
     clearBoard,
   } = useDrawingCanvas();
 
-  const [bookOpen, setBookOpen] = useState(false);
-  const [shelfOpen, setShelfOpen] = useState(false);
-  const [clockOpen, setClockOpen] = useState(false);
+  const [focusedProp, setFocusedProp] = useState<FocusedProp>(null);
+
+  useEffect(() => {
+    if (!focusedProp) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFocusedProp(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [focusedProp]);
+
+  const isZoomedOut = focusedProp !== null;
 
   return (
     <div className="relative flex min-h-dvh flex-col justify-between px-2 py-1.5 sm:px-5 sm:py-2 md:h-dvh md:overflow-hidden md:px-28 xl:px-36">
@@ -60,13 +71,17 @@ export const ClassroomShell: React.FC<ClassroomShellProps> = ({
 
       {/* Physical Illustrated Classroom Wall Props behind/around the chalkboard */}
       <WallPropsLayer
-        onOpenClock={() => setClockOpen(true)}
-        onOpenBooks={() => setBookOpen(true)}
-        onOpenShelf={() => setShelfOpen(true)}
+        onOpenClock={() => setFocusedProp('clock')}
+        onOpenBooks={() => setFocusedProp('books')}
+        onOpenShelf={() => setFocusedProp('shelf')}
       />
 
       {/* Compact Classroom Header */}
-      <header className="relative z-10 mx-auto mb-1.5 flex w-full max-w-[1220px] shrink-0 items-center justify-between gap-3 px-1">
+      <header
+        className={`relative z-10 mx-auto mb-1.5 flex w-full max-w-[1220px] shrink-0 items-center justify-between gap-3 px-1 transition-all duration-500 ${
+          isZoomedOut ? 'scale-95 opacity-25 blur-[2px]' : ''
+        }`}
+      >
         <div className="flex items-center gap-2.5">
           <img
             src="/favicon.svg"
@@ -86,12 +101,19 @@ export const ClassroomShell: React.FC<ClassroomShellProps> = ({
         </div>
 
         <span className="font-note hidden text-sm text-[#EFD17C]/85 lg:inline">
-          Psst: click the clock, books, or shelf on the wall!
+          Click the clock, books, or shelf on the wall!
         </span>
       </header>
 
-      {/* Main Viewport-Locked Greenboard + Wooden Frame + Tray */}
-      <main id="main-content" className="relative z-10 flex min-h-0 flex-1 flex-col">
+      {/* Main Viewport-Locked Greenboard (glides back when a wall prop takes center stage) */}
+      <main
+        id="main-content"
+        className={`relative z-10 flex min-h-0 flex-1 flex-col transition-all duration-500 ${
+          isZoomedOut
+            ? 'pointer-events-none scale-[0.86] opacity-20 blur-[3px]'
+            : 'scale-100 opacity-100'
+        }`}
+      >
         <Greenboard>
           <ChapterNavigation
             activeChapter={activeChapter}
@@ -136,16 +158,26 @@ export const ClassroomShell: React.FC<ClassroomShellProps> = ({
       </main>
 
       {/* Compact Classroom Footer */}
-      <footer className="relative z-10 mx-auto mt-1.5 flex w-full max-w-[1220px] shrink-0 items-center justify-between gap-2 px-1 font-mono-code text-[10px] tracking-wider text-[#A9C7B1]/75">
+      <footer
+        className={`relative z-10 mx-auto mt-1.5 flex w-full max-w-[1220px] shrink-0 items-center justify-between gap-2 px-1 font-mono-code text-[10px] tracking-wider text-[#A9C7B1]/75 transition-all duration-500 ${
+          isZoomedOut ? 'opacity-20' : ''
+        }`}
+      >
         <span>© 2026 ROHIT CHINTALAPUDI</span>
         <span className="hidden sm:inline">
           // 2B || !2B — EVERY LINE OF CODE IS A LESSON IN CREATION
         </span>
       </footer>
 
-      <OpenBookModal isOpen={bookOpen} onClose={() => setBookOpen(false)} />
-      <ClassroomShelfModal isOpen={shelfOpen} onClose={() => setShelfOpen(false)} />
-      <AnalogClockModal isOpen={clockOpen} onClose={() => setClockOpen(false)} />
+      {focusedProp === 'clock' && (
+        <FocusedClockStage onClose={() => setFocusedProp(null)} />
+      )}
+      {focusedProp === 'books' && (
+        <FocusedBookStage onClose={() => setFocusedProp(null)} />
+      )}
+      {focusedProp === 'shelf' && (
+        <FocusedShelfStage onClose={() => setFocusedProp(null)} />
+      )}
     </div>
   );
 };
