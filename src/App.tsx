@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ChapterId, parseChapterFromHash } from './utils/chapters';
 import { useReducedMotion } from './hooks/useReducedMotion';
+import { useChalkSound } from './hooks/useChalkSound';
 import { OpeningIntro } from './components/classroom/OpeningIntro';
 import { ClassroomShell } from './components/classroom/ClassroomShell';
 import { Home } from './components/sections/Home';
@@ -26,7 +27,12 @@ export const App: React.FC = () => {
   const [activeChapter, setActiveChapter] = useState<ChapterId>(() =>
     parseChapterFromHash(window.location.hash)
   );
-  const [isTransitioning, setIsTransitioning] = useState(false);
+  const {
+    soundEnabled,
+    toggleSound,
+    playChalkStroke,
+    playChalkWriteSequence,
+  } = useChalkSound();
 
   // Playful hidden developer console Easter egg
   useEffect(() => {
@@ -59,21 +65,10 @@ export const App: React.FC = () => {
     (next: ChapterId) => {
       if (next === activeChapter) return;
       window.location.hash = next;
-
-      if (reducedMotion) {
-        setActiveChapter(next);
-        return;
-      }
-
-      setIsTransitioning(true);
-      window.setTimeout(() => {
-        setActiveChapter(next);
-      }, 170);
-      window.setTimeout(() => {
-        setIsTransitioning(false);
-      }, 480);
+      playChalkWriteSequence();
+      setActiveChapter(next);
     },
-    [activeChapter, reducedMotion]
+    [activeChapter, playChalkWriteSequence]
   );
 
   const renderChapter = () => {
@@ -100,10 +95,12 @@ export const App: React.FC = () => {
       {showIntro && <OpeningIntro onComplete={handleIntroComplete} />}
       <ClassroomShell
         activeChapter={activeChapter}
-        isTransitioning={isTransitioning}
         onSelectChapter={handleSelectChapter}
+        soundEnabled={soundEnabled}
+        onToggleSound={toggleSound}
+        onChalkStroke={playChalkStroke}
       >
-        {renderChapter()}
+        <div key={activeChapter}>{renderChapter()}</div>
       </ClassroomShell>
     </>
   );

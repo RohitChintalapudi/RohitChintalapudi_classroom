@@ -1,29 +1,35 @@
 import React, { useState } from 'react';
-import { BookOpen } from 'lucide-react';
 import { ChapterId } from '../../utils/chapters';
 import { useDrawingCanvas } from '../../hooks/useDrawingCanvas';
-import { useChalkSound } from '../../hooks/useChalkSound';
 import { Greenboard } from './Greenboard';
 import { ChalkCursor } from './ChalkCursor';
 import { ChalkCanvas } from './ChalkCanvas';
 import { ChalkTray } from './ChalkTray';
 import { BoardTransition } from './BoardTransition';
-import { ClassroomClock } from './ClassroomClock';
-import { EngineeringNotebookModal } from './EngineeringNotebookModal';
+import { WallPropsLayer } from './WallProps';
+import {
+  AnalogClockModal,
+  ClassroomShelfModal,
+  OpenBookModal,
+} from './ClassroomPropsModals';
 import { ChapterNavigation } from '../navigation/ChapterNavigation';
 import { MobileNavigation } from '../navigation/MobileNavigation';
 
 interface ClassroomShellProps {
   activeChapter: ChapterId;
-  isTransitioning: boolean;
   onSelectChapter: (id: ChapterId) => void;
+  soundEnabled: boolean;
+  onToggleSound: () => void;
+  onChalkStroke: () => void;
   children: React.ReactNode;
 }
 
 export const ClassroomShell: React.FC<ClassroomShellProps> = ({
   activeChapter,
-  isTransitioning,
   onSelectChapter,
+  soundEnabled,
+  onToggleSound,
+  onChalkStroke,
   children,
 }) => {
   const {
@@ -40,26 +46,34 @@ export const ClassroomShell: React.FC<ClassroomShellProps> = ({
     clearBoard,
   } = useDrawingCanvas();
 
-  const { soundEnabled, toggleSound, playChalkStroke } = useChalkSound();
-  const [notebookOpen, setNotebookOpen] = useState(false);
+  const [bookOpen, setBookOpen] = useState(false);
+  const [shelfOpen, setShelfOpen] = useState(false);
+  const [clockOpen, setClockOpen] = useState(false);
 
   return (
-    <div className="flex min-h-dvh flex-col justify-between px-2 py-1.5 sm:px-5 sm:py-2 md:h-dvh md:overflow-hidden">
+    <div className="relative flex min-h-dvh flex-col justify-between px-2 py-1.5 sm:px-5 sm:py-2 md:h-dvh md:overflow-hidden md:px-28 xl:px-36">
       <ChalkCursor
         activeColor={activeColor}
         isEraser={isEraser}
         isDrawMode={isDrawMode}
       />
 
-      {/* Compact Cartoon Classroom Wall Header */}
-      <header className="mx-auto mb-1.5 flex w-full max-w-[1400px] shrink-0 items-center justify-between gap-3 px-1">
+      {/* Physical Illustrated Classroom Wall Props behind/around the chalkboard */}
+      <WallPropsLayer
+        onOpenClock={() => setClockOpen(true)}
+        onOpenBooks={() => setBookOpen(true)}
+        onOpenShelf={() => setShelfOpen(true)}
+      />
+
+      {/* Compact Classroom Header */}
+      <header className="relative z-10 mx-auto mb-1.5 flex w-full max-w-[1220px] shrink-0 items-center justify-between gap-3 px-1">
         <div className="flex items-center gap-2.5">
-          <span
+          <img
+            src="/favicon.svg"
+            alt=""
             aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#3A2213] bg-[#193F32] font-chalk text-xl font-bold text-[#EFD17C] shadow-[2px_2px_0_#3A2213]"
-          >
-            R
-          </span>
+            className="h-8 w-8 rounded-lg shadow-[2px_2px_0_#3A2213]"
+          />
           <div className="flex items-baseline gap-2">
             <span className="font-chalk text-2xl leading-none font-bold text-[#F5F0DF] sm:text-3xl">
               The Developer&apos;s{' '}
@@ -71,23 +85,13 @@ export const ClassroomShell: React.FC<ClassroomShellProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => setNotebookOpen(true)}
-            className="cartoon-btn inline-flex items-center gap-1.5 bg-[#F4E9D5] px-3 py-1 font-mono-code text-[11px] font-bold text-[#193F32]"
-            title="Open Engineering Principles Notebook"
-          >
-            <BookOpen size={13} />
-            <span className="hidden sm:inline">Notes</span>
-          </button>
-
-          <ClassroomClock />
-        </div>
+        <span className="font-note hidden text-sm text-[#EFD17C]/85 lg:inline">
+          Psst: click the clock, books, or shelf on the wall!
+        </span>
       </header>
 
       {/* Main Viewport-Locked Greenboard + Wooden Frame + Tray */}
-      <main id="main-content" className="flex min-h-0 flex-1 flex-col">
+      <main id="main-content" className="relative z-10 flex min-h-0 flex-1 flex-col">
         <Greenboard>
           <ChapterNavigation
             activeChapter={activeChapter}
@@ -104,7 +108,7 @@ export const ClassroomShell: React.FC<ClassroomShellProps> = ({
             </div>
           </div>
 
-          <BoardTransition isTransitioning={isTransitioning} />
+          <BoardTransition isTransitioning={false} />
 
           <ChalkCanvas
             canvasRef={canvasRef}
@@ -112,7 +116,7 @@ export const ClassroomShell: React.FC<ClassroomShellProps> = ({
             activeColor={activeColor}
             isEraser={isEraser}
             onStrokeStart={pushHistory}
-            onStrokeMove={playChalkStroke}
+            onStrokeMove={onChalkStroke}
           />
         </Greenboard>
 
@@ -127,22 +131,21 @@ export const ClassroomShell: React.FC<ClassroomShellProps> = ({
           onActivateEraser={activateEraser}
           onUndo={undo}
           onClear={clearBoard}
-          onToggleSound={toggleSound}
+          onToggleSound={onToggleSound}
         />
       </main>
 
       {/* Compact Classroom Footer */}
-      <footer className="mx-auto mt-1.5 flex w-full max-w-[1400px] shrink-0 items-center justify-between gap-2 px-1 font-mono-code text-[10px] tracking-wider text-[#A9C7B1]/75">
+      <footer className="relative z-10 mx-auto mt-1.5 flex w-full max-w-[1220px] shrink-0 items-center justify-between gap-2 px-1 font-mono-code text-[10px] tracking-wider text-[#A9C7B1]/75">
         <span>© 2026 ROHIT CHINTALAPUDI</span>
         <span className="hidden sm:inline">
           // 2B || !2B — EVERY LINE OF CODE IS A LESSON IN CREATION
         </span>
       </footer>
 
-      <EngineeringNotebookModal
-        isOpen={notebookOpen}
-        onClose={() => setNotebookOpen(false)}
-      />
+      <OpenBookModal isOpen={bookOpen} onClose={() => setBookOpen(false)} />
+      <ClassroomShelfModal isOpen={shelfOpen} onClose={() => setShelfOpen(false)} />
+      <AnalogClockModal isOpen={clockOpen} onClose={() => setClockOpen(false)} />
     </div>
   );
 };

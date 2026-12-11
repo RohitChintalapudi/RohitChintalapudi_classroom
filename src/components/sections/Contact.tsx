@@ -158,18 +158,23 @@ export const Contact: React.FC = () => {
                 <Download size={12} />
                 Download Resume
               </a>
-              {resolvedSocials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.url!}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono-code text-[#EFD17C] hover:underline"
-                >
-                  {s.label} ↗
-                </a>
-              ))}
             </div>
+
+            {resolvedSocials.length > 0 && (
+              <div className="flex flex-wrap gap-2.5 border-t-2 border-dashed border-[#A9C7B1]/20 pt-3">
+                {resolvedSocials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.url!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cartoon-btn inline-flex items-center gap-1.5 border-[#EFD17C] bg-[#193F32] px-3.5 py-1.5 font-mono-code text-xs font-bold text-[#EFD17C] hover:bg-[#EFD17C] hover:text-[#102A22]"
+                  >
+                    {s.label} ↗
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Guestbook Chalk Sketchpad */}

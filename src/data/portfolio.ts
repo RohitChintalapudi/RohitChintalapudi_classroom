@@ -77,23 +77,25 @@ export const PORTFOLIO_DATA = {
     resumePath: '/resume.pdf',
   },
 
-  // External links extracted from the resume PDF.
-  // Hyperlink targets were embedded in the PDF annotations and not present as plain text;
-  // kept as null until supplied so no URLs are fabricated.
+  // External links extracted from Rohit's LaTeX resume.
   socialLinks: {
     github: {
       label: 'GitHub',
-      url: null,
+      url: 'https://github.com/RohitChintalapudi',
     },
     linkedin: {
       label: 'LinkedIn',
-      url: null,
+      url: 'https://www.linkedin.com/in/rohit-chintalapudi-5454ba36a/',
     },
     leetcode: {
       label: 'LeetCode',
-      url: null,
+      url: 'https://leetcode.com/u/chintalapudi_rohit/',
     },
-  } as Record<'github' | 'linkedin' | 'leetcode', SocialLink>,
+    codechapters: {
+      label: 'CodeChapters',
+      url: null, // Supply URL when available
+    },
+  } as Record<'github' | 'linkedin' | 'leetcode' | 'codechapters', SocialLink>,
 
   hero: {
     lessonAnnotation: "Today's lesson: Building the future.",
@@ -287,8 +289,8 @@ export const PORTFOLIO_DATA = {
         },
       ],
       links: {
-        live: null,
-        github: null,
+        live: 'https://nexora-codebase.vercel.app/',
+        github: 'https://github.com/RohitChintalapudi/Nexora',
       },
     },
     {
@@ -327,8 +329,8 @@ export const PORTFOLIO_DATA = {
         },
       ],
       links: {
-        live: null,
-        github: null,
+        live: 'https://chatly-k5p7.onrender.com/',
+        github: 'https://github.com/RohitChintalapudi/Chatly',
       },
     },
     {
@@ -391,10 +393,10 @@ export const PORTFOLIO_DATA = {
         },
       ],
       links: {
-        live: null,
+        live: 'https://learnflow-ai-prod.vercel.app/',
         github: null,
-        frontend: null,
-        backend: null,
+        frontend: 'https://github.com/RohitChintalapudi/Learnflowai-frontend',
+        backend: 'https://github.com/RohitChintalapudi/Learnflowai-backend',
       },
     },
   ] as ProjectExperiment[],

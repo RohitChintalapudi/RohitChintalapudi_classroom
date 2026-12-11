@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
 
-export const ClassroomClock: React.FC = () => {
+interface ClassroomClockProps {
+  onClick?: () => void;
+}
+
+export const ClassroomClock: React.FC<ClassroomClockProps> = ({ onClick }) => {
   const [now, setNow] = useState<Date>(() => new Date());
 
   useEffect(() => {
@@ -22,10 +26,12 @@ export const ClassroomClock: React.FC = () => {
   });
 
   return (
-    <div
-      className="inline-flex items-center gap-2.5 rounded-full border border-[#795137]/50 bg-[#193F32]/70 px-3 py-1 text-xs text-[#F5F0DF]/90 shadow-inner"
-      title="Classroom wall clock (your local time)"
-      aria-label={`Local time ${formatted}`}
+    <button
+      type="button"
+      onClick={onClick}
+      className="cartoon-btn inline-flex items-center gap-2 border-[#3A2213] bg-[#193F32] px-2.5 py-1 text-xs text-[#F5F0DF]"
+      title="Click to inspect the classroom analog clock"
+      aria-label={`Local time ${formatted}. Click to open large analog clock.`}
     >
       <svg
         width="22"
@@ -40,7 +46,7 @@ export const ClassroomClock: React.FC = () => {
           r="10"
           fill="#F4E9D5"
           stroke="#795137"
-          strokeWidth="2"
+          strokeWidth="2.2"
         />
         <line
           x1="12"
@@ -48,7 +54,7 @@ export const ClassroomClock: React.FC = () => {
           x2="12"
           y2="7"
           stroke="#193F32"
-          strokeWidth="1.8"
+          strokeWidth="1.9"
           strokeLinecap="round"
           transform={`rotate(${hourDeg} 12 12)`}
         />
@@ -58,7 +64,7 @@ export const ClassroomClock: React.FC = () => {
           x2="12"
           y2="5"
           stroke="#193F32"
-          strokeWidth="1.3"
+          strokeWidth="1.4"
           strokeLinecap="round"
           transform={`rotate(${minDeg} 12 12)`}
         />
@@ -67,16 +73,16 @@ export const ClassroomClock: React.FC = () => {
           y1="12"
           x2="12"
           y2="4.5"
-          stroke="#B76D55"
+          stroke="#D15B56"
           strokeWidth="0.9"
           strokeLinecap="round"
           transform={`rotate(${secDeg} 12 12)`}
         />
-        <circle cx="12" cy="12" r="1.2" fill="#795137" />
+        <circle cx="12" cy="12" r="1.2" fill="#3A2213" />
       </svg>
-      <span className="font-mono-code text-[11px] tracking-wider text-[#EFD17C]">
+      <span className="font-mono-code text-[11px] font-bold tracking-wider text-[#EFD17C]">
         {formatted}
       </span>
-    </div>
+    </button>
   );
 };

@@ -44,7 +44,7 @@ export const ChalkTray: React.FC<ChalkTrayProps> = ({
   };
 
   return (
-    <div className="cartoon-tray mx-auto w-full max-w-[1400px] shrink-0 px-3 py-2 sm:px-5 sm:py-2.5">
+    <div className="cartoon-tray mx-auto w-full max-w-[1220px] shrink-0 px-3 py-2 sm:px-5 sm:py-2.5">
       {secretNote && (
         <div
           role="status"

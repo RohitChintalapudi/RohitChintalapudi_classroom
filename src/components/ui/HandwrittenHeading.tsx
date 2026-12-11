@@ -21,6 +21,21 @@ export const HandwrittenHeading: React.FC<HandwrittenHeadingProps> = ({
           {title}
           <span className="text-[#EFD17C]">.</span>
         </h2>
+        <svg
+          className="mt-0.5 h-2 w-48 max-w-full overflow-visible"
+          viewBox="0 0 300 10"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M 2 6 Q 110 1 298 6"
+            fill="none"
+            stroke="#EFD17C"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            className="animate-chalk-underline"
+          />
+        </svg>
       </div>
       {annotation && (
         <p className="font-note -rotate-1 text-sm text-[#EFD17C] sm:text-base">

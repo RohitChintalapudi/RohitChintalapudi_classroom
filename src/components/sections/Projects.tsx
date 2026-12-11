@@ -54,14 +54,35 @@ export const Projects: React.FC = () => {
 
       {/* Active Experiment Board Sheet */}
       <article className="cartoon-chalk-box-yellow space-y-2.5 p-3.5 sm:p-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-dashed border-[#A9C7B1]/25 pb-1.5">
-          <div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-[#A9C7B1]/25 pb-2">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <h3 className="font-chalk text-2xl font-bold text-[#F5F0DF] sm:text-3xl">
               {exp.title}{' '}
               <span className="font-note text-base font-normal text-[#A9C7B1]">
                 — {exp.subtitle}
               </span>
             </h3>
+
+            {resolvedLinks.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2.5">
+                {resolvedLinks.map(([key, url]) => (
+                  <a
+                    key={key}
+                    href={url!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`cartoon-btn inline-flex items-center gap-1.5 px-4 py-1.5 font-mono-code text-xs font-bold sm:text-sm ${
+                      key === 'live'
+                        ? 'border-[#102A22] bg-[#EFD17C] text-[#102A22] hover:bg-[#f7df99]'
+                        : 'border-[#EFD17C] bg-[#193F32] text-[#EFD17C] hover:bg-[#EFD17C] hover:text-[#102A22]'
+                    }`}
+                  >
+                    <span className="capitalize">{key}</span>
+                    <ExternalLink size={14} />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
           {exp.impact && (
             <span className="rounded-full border-2 border-[#EFD17C] bg-[#EFD17C]/15 px-3 py-0.5 font-mono-code text-[10px] font-bold text-[#EFD17C]">
@@ -125,23 +146,6 @@ export const Projects: React.FC = () => {
                 </li>
               ))}
             </ul>
-
-            {resolvedLinks.length > 0 && (
-              <div className="flex flex-wrap gap-2 pt-1">
-                {resolvedLinks.map(([key, url]) => (
-                  <a
-                    key={key}
-                    href={url!}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cartoon-btn inline-flex items-center gap-1 border-[#EFD17C] bg-[#193F32] px-2.5 py-1 font-mono-code text-[11px] font-bold text-[#EFD17C]"
-                  >
-                    <span className="capitalize">{key}</span>
-                    <ExternalLink size={11} />
-                  </a>
-                ))}
-              </div>
-            )}
           </div>
         </div>
       </article>

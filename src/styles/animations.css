@@ -1,25 +1,24 @@
-@keyframes chalkFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+@keyframes chalkDiagonalWrite {
+  0% {
+    opacity: 0.2;
+    clip-path: polygon(-10% -10%, -10% -10%, -10% -10%, -10% -10%, -10% -10%);
   }
-  to {
+  50% {
+    opacity: 0.9;
+    clip-path: polygon(-10% -10%, 120% -10%, 120% -10%, -10% 120%, -10% 120%);
+  }
+  100% {
     opacity: 1;
-    transform: translateY(0);
+    clip-path: polygon(-10% -10%, 120% -10%, 120% 120%, 120% 120%, -10% 120%);
   }
 }
 
-@keyframes dusterWipe {
-  0% {
-    opacity: 0;
-    transform: translateX(-14%);
+@keyframes chalkUnderlineDraw {
+  from {
+    stroke-dashoffset: 320;
   }
-  35% {
-    opacity: 0.92;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(110%);
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
@@ -40,12 +39,62 @@
   }
 }
 
-.animate-chalk-in {
-  animation: chalkFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes bookOpen {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-65deg) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg) scale(1);
+  }
 }
 
-.animate-duster-wipe {
-  animation: dusterWipe 0.48s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-book-open {
+  transform-origin: left center;
+  animation: bookOpen 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Slower diagonal top-left to bottom-right chalk-writing reveal */
+.animate-chalk-in {
+  animation: chalkDiagonalWrite 1.15s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+
+.animate-chalk-in > * {
+  animation: chalkDiagonalWrite 1.05s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+
+.animate-chalk-in > *:nth-child(1) {
+  animation-delay: 0.04s;
+}
+
+.animate-chalk-in > *:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.animate-chalk-in > *:nth-child(3) {
+  animation-delay: 0.38s;
+}
+
+.animate-chalk-underline {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: chalkUnderlineDraw 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
 }
 
 .animate-bell-swing {

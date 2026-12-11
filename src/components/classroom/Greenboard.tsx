@@ -6,7 +6,7 @@ interface GreenboardProps {
 
 export const Greenboard: React.FC<GreenboardProps> = ({ children }) => {
   return (
-    <div className="cartoon-frame mx-auto flex min-h-0 w-full max-w-[1400px] flex-1 flex-col">
+    <div className="cartoon-frame mx-auto flex min-h-0 w-full max-w-[1220px] flex-1 flex-col">
       {/* Corner cartoon wooden/brass rivets */}
       <span
         aria-hidden="true"
